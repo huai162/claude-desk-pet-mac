@@ -1,6 +1,6 @@
 {
-  "name": "desk-pet-mac",
-  "owner": { "name": "wangmeng003" },
-  "description": "Claude 娘桌宠（macOS 移植版）：悬浮窗 + Token 状态栏 + 提示音",
+  "name": "desk-pet-huai",
+  "owner": { "name": "huai162", "url": "https://github.com/huai162" },
+  "description": "Claude 娘桌宠（macOS 修改版，基于 wangmeng003/claude-desk-pet-mac）：悬浮窗 + Token 状态栏 + 提示音 + 互动陪伴",
   "plugins": [{ "name": "desk-pet", "source": "./" }]
 }
