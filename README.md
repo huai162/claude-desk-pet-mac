@@ -88,7 +88,7 @@ python3 -m venv ~/.claude/desk-pet/venv
 **在终端里的 Claude Code**，输入：
 
 ```
-/plugin install desk-pet --marketplace wangmeng003/claude-desk-pet-mac
+/plugin install desk-pet --marketplace huai162/claude-desk-pet-mac
 ```
 
 然后按 `y` 添加插件市场，选择 user（用户）范围，按回车确认。
@@ -96,10 +96,10 @@ python3 -m venv ~/.claude/desk-pet/venv
 **也可以在命令行里运行：**
 
 ```bash
-claude plugin install desk-pet --marketplace wangmeng003/claude-desk-pet-mac
+claude plugin install desk-pet --marketplace huai162/claude-desk-pet-mac
 ```
 
-**在 Claude 桌面端**：点输入框旁边的 **+** → **Plugins** → **Add marketplace**，填入 `wangmeng003/claude-desk-pet-mac`，再点 **Add plugin**。
+**在 Claude 桌面端**：点输入框旁边的 **+** → **Plugins** → **Add marketplace**，填入 `huai162/claude-desk-pet-mac`，再点 **Add plugin**。
 
 装好后，新开一个会话，桌宠就会出现在屏幕右下角。macOS 第一次运行会自动准备 Python 环境，可能需要约 1 分钟；如果桌宠没出现，运行 `/pet setup` 重试，或查看 `~/.claude/desk-pet/setup.log`。
 
