@@ -8,8 +8,12 @@ import ctypes.util
 
 import objc
 
-_ax = ctypes.cdll.LoadLibrary(ctypes.util.find_library('ApplicationServices'))
-_cf = ctypes.cdll.LoadLibrary(ctypes.util.find_library('CoreFoundation'))
+def _framework(name: str) -> str:
+    return ctypes.util.find_library(name) or f'/System/Library/Frameworks/{name}.framework/{name}'
+
+
+_ax = ctypes.cdll.LoadLibrary(_framework('ApplicationServices'))
+_cf = ctypes.cdll.LoadLibrary(_framework('CoreFoundation'))
 _V = ctypes.c_void_p
 _ax.AXIsProcessTrusted.restype = ctypes.c_bool
 _ax.AXUIElementCreateApplication.restype = _V
@@ -180,7 +184,9 @@ def input_boxes(pid: int) -> list[tuple[float, float, float, float]]:
                     tf = r.frame(e)
                     if tf is None or tf[2] < 40:
                         continue
-                    ups, elems, p = [], [], r.attr(e, 'AXParent')
+                    ups: list[tuple[float, float, float, float]] = []
+                    elems: list[int] = []
+                    p = r.attr(e, 'AXParent')
                     while p and len(ups) < MAX_UP:
                         f = r.frame(p)
                         if f is None:

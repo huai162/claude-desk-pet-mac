@@ -59,7 +59,7 @@ class Interact:
 
     def _pick(self, lines: list[str]) -> str:
         # 尽量别和上一句一样
-        choices = [l for l in lines if l != self.text] or lines
+        choices = [line for line in lines if line != self.text] or lines
         return self.rng.choice(choices)
 
     def press(self, now: float) -> bool:
@@ -157,10 +157,10 @@ def choose_landing(x0: float, x1: float, feet_y: float,
     """
     best = floor
     cx = (x0 + x1) / 2
-    for i, (l, b, r, t) in enumerate(windows):
-        if r <= x0 or l >= x1 or t > feet_y + 1 or t <= best:
+    for i, (left, _bottom, right, t) in enumerate(windows):
+        if right <= x0 or left >= x1 or t > feet_y + 1 or t <= best:
             continue
-        px = min(max(cx, l + 1), r - 1)  # 落点：脚中心，压在这个窗口范围里
+        px = min(max(cx, left + 1), right - 1)  # 落点：脚中心，压在这个窗口范围里
         covered = any(l2 < px < r2 and b2 < t < t2 for (l2, b2, r2, t2) in windows[:i])
         if not covered:
             best = t
@@ -219,7 +219,8 @@ PERCH_RISE = 200.0     # 站在输入框上时，框往上长最多跟到这么�
 
 def on_line(x0: float, x1: float, feet: float, lines) -> bool:
     """脚是不是正踩在某条输入框落脚线上（横向有重叠、高度差 ≤1 点）。"""
-    return any(not (r <= x0 or l >= x1) and abs(t - feet) <= 1.0 for (l, _b, r, t) in lines)
+    return any(not (right <= x0 or left >= x1) and abs(t - feet) <= 1.0
+               for (left, _b, right, t) in lines)
 
 
 def perch_adjust(x0: float, x1: float, feet: float, below: float,
@@ -234,8 +235,8 @@ def perch_adjust(x0: float, x1: float, feet: float, below: float,
     if below < feet - 2:
         return ('fall', below)
     if on_input:
-        ups = [t for (l, _b, r, t) in lines
-               if not (r <= x0 or l >= x1) and feet + 2 < t <= feet + PERCH_RISE]
+        ups = [t for (left, _b, right, t) in lines
+               if not (right <= x0 or left >= x1) and feet + 2 < t <= feet + PERCH_RISE]
         if ups:
             return ('rise', min(ups))
     return None

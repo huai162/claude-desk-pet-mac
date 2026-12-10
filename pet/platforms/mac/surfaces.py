@@ -12,10 +12,14 @@ from AppKit import NSRunningApplication, NSScreen
 
 from platforms.mac import ax_input
 
-_cg = ctypes.cdll.LoadLibrary(ctypes.util.find_library('CoreGraphics'))
+def _framework(name: str) -> str:
+    return ctypes.util.find_library(name) or f'/System/Library/Frameworks/{name}.framework/{name}'
+
+
+_cg = ctypes.cdll.LoadLibrary(_framework('CoreGraphics'))
 _cg.CGWindowListCopyWindowInfo.restype = ctypes.c_void_p
 _cg.CGWindowListCopyWindowInfo.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
-_cf = ctypes.cdll.LoadLibrary(ctypes.util.find_library('CoreFoundation'))
+_cf = ctypes.cdll.LoadLibrary(_framework('CoreFoundation'))
 _cf.CFRelease.argtypes = [ctypes.c_void_p]
 
 _ON_SCREEN_ONLY = 1 << 0

@@ -28,7 +28,8 @@ def test_click_skips_to_next():
     o.text('waiting', 0)
     assert o.next()
     assert o.text('waiting', 0.1) == 'b'
-    o.next(); o.next()
+    o.next()
+    o.next()
     assert o.done
     assert not o.next()   # 讲完了，点击还给平时的反应
 
@@ -53,4 +54,4 @@ def test_restart_after_done():
 
 def test_lines_fit_bubble():
     """气泡宽度有限（小号约 18 个汉字），太长会被截成「…」。"""
-    assert all(len(l) <= 20 for l in ONBOARD_LINES)
+    assert all(len(line) <= 20 for line in ONBOARD_LINES)
