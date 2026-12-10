@@ -1,0 +1,6 @@
+{
+  "name": "desk-pet-mac",
+  "owner": { "name": "wangmeng003" },
+  "description": "Claude 娘桌宠（macOS 移植版）：悬浮窗 + Token 状态栏 + 提示音",
+  "plugins": [{ "name": "desk-pet", "source": "./" }]
+}

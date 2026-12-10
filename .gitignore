@@ -1,0 +1,9 @@
+__pycache__/
+*.log
+.venv/
+.claude-plugin/types/
+.DS_Store
+*.orig
+.in_use
+.pytest_cache/
+node_modules/
